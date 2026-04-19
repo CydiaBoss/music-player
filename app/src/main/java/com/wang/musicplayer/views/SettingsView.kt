@@ -1,4 +1,4 @@
-package com.wang.musicplayer
+package com.wang.musicplayer.views
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme

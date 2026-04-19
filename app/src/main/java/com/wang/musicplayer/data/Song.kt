@@ -1,9 +1,13 @@
 package com.wang.musicplayer.data
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "songs")
+@Entity(
+    tableName = "songs",
+    indices = [Index(value = ["filePath"], unique = true)]
+)
 data class Song(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val title: String,

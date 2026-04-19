@@ -1,5 +1,6 @@
-package com.wang.musicplayer
+package com.wang.musicplayer.views
 
+import android.R
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -56,7 +57,7 @@ fun SongItem(song: Song, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
-            painter = painterResource(id = song.coverRes ?: android.R.drawable.ic_menu_gallery),
+            painter = painterResource(id = song.coverRes ?: R.drawable.ic_menu_gallery),
             contentDescription = "Cover art for ${song.title}",
             modifier = Modifier
                 .size(56.dp)

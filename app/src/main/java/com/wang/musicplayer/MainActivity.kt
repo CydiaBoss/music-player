@@ -29,10 +29,14 @@ import androidx.compose.ui.unit.dp
 import com.wang.musicplayer.data.AppDatabase
 import com.wang.musicplayer.data.Song
 import com.wang.musicplayer.ui.theme.MusicPlayerTheme
+import com.wang.musicplayer.views.MusicListView
+import com.wang.musicplayer.views.SettingsView
+import com.wang.musicplayer.views.YoutubeSearchView
 import kotlinx.coroutines.launch
 
 enum class Screen {
     MusicPlayer,
+    YoutubeSearch,
     Settings
 }
 
@@ -109,6 +113,16 @@ fun MusicPlayerApp() {
                     modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                 )
                 NavigationDrawerItem(
+                    icon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    label = { Text("YouTube Search") },
+                    selected = currentScreen == Screen.YoutubeSearch,
+                    onClick = {
+                        currentScreen = Screen.YoutubeSearch
+                        scope.launch { drawerState.close() }
+                    },
+                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+                )
+                NavigationDrawerItem(
                     icon = { Icon(Icons.Default.Settings, contentDescription = null) },
                     label = { Text("Settings") },
                     selected = currentScreen == Screen.Settings,
@@ -132,26 +146,32 @@ fun MusicPlayerApp() {
                                 }
                             },
                             title = {
-                                if (currentScreen == Screen.MusicPlayer) {
-                                    TextField(
-                                        value = searchQuery,
-                                        onValueChange = { searchQuery = it },
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = 4.dp),
-                                        placeholder = { Text("Search music...") },
-                                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                                        singleLine = true,
-                                        colors = TextFieldDefaults.colors(
-                                            focusedContainerColor = Color.Transparent,
-                                            unfocusedContainerColor = Color.Transparent,
-                                            disabledContainerColor = Color.Transparent,
-                                            focusedIndicatorColor = Color.Transparent,
-                                            unfocusedIndicatorColor = Color.Transparent,
+                                when (currentScreen) {
+                                    Screen.MusicPlayer -> {
+                                        TextField(
+                                            value = searchQuery,
+                                            onValueChange = { searchQuery = it },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(vertical = 4.dp),
+                                            placeholder = { Text("Search music...") },
+                                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                                            singleLine = true,
+                                            colors = TextFieldDefaults.colors(
+                                                focusedContainerColor = Color.Transparent,
+                                                unfocusedContainerColor = Color.Transparent,
+                                                disabledContainerColor = Color.Transparent,
+                                                focusedIndicatorColor = Color.Transparent,
+                                                unfocusedIndicatorColor = Color.Transparent,
+                                            )
                                         )
-                                    )
-                                } else {
-                                    Text("Settings")
+                                    }
+                                    Screen.YoutubeSearch -> {
+                                        Text("YouTube Search")
+                                    }
+                                    Screen.Settings -> {
+                                        Text("Settings")
+                                    }
                                 }
                             },
                             actions = {
@@ -201,6 +221,9 @@ fun MusicPlayerApp() {
                                 isPlaying = true
                             }
                         )
+                    }
+                    Screen.YoutubeSearch -> {
+                        YoutubeSearchView()
                     }
                     Screen.Settings -> {
                         SettingsView()
